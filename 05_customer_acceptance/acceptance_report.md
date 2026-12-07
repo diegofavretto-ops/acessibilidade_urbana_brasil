@@ -6,29 +6,15 @@ Verificar se a aplicação Acessibilidade Urbana no Brasil atende aos objetivos 
 
 ## 2. Critérios de aceitação
 
-A aplicação foi desenvolvida para permitir:
-
-- consulta aos indicadores das 27 Unidades da Federação;
-- comparação entre estados e regiões;
-- visualização interativa dos dados;
-- análise de informações coletadas por Web Scraping;
-- consulta de informações por meio da FastAPI;
-- geração de análises textuais utilizando um LLM local;
-- sumarização automatizada de textos;
-- consulta às evidências utilizadas pelo modelo;
-- tratamento de falhas durante a execução.
+A aplicação foi desenvolvida para permitir consulta aos indicadores das 27 UFs, comparação entre estados e regiões, visualização interativa, análise de dados coletados por Web Scraping, consultas pela FastAPI, geração de análises com LLM local, sumarização automatizada, consulta às evidências e tratamento de falhas.
 
 ## 3. Testes de integração
 
-Foram realizados testes de comunicação entre Streamlit, FastAPI e o modelo de linguagem local.
-
-Durante os testes finais, foi identificada uma incompatibilidade entre os campos retornados pela API e os campos esperados pelo Streamlit.
-
-A incompatibilidade foi corrigida na versão 3.2.1 da API, restabelecendo o funcionamento da geração de resumos dos indicadores estaduais.
+Foram realizados testes entre Streamlit, FastAPI e o modelo local. Uma incompatibilidade entre os campos retornados pela API e os esperados pelo Streamlit foi corrigida na versão 3.2.1 da API, restabelecendo a geração de resumos estaduais.
 
 ## 4. Testes da API
 
-| Funcionalidade | Resultado observado |
+| Funcionalidade | Resultado observado nos testes anteriores |
 |---|---|
 | Inicialização da FastAPI | Funcionamento confirmado |
 | Documentação automática | Funcionamento confirmado |
@@ -37,36 +23,23 @@ A incompatibilidade foi corrigida na versão 3.2.1 da API, restabelecendo o func
 | POST /ia/resumo-mobilize | HTTP 200 |
 | Modelo local indisponível | HTTP 503 |
 
+O sucesso HTTP comprova o processamento técnico da solicitação, não a fidelidade semântica da resposta.
+
 ## 5. Teste de geração de resumo dos indicadores
 
-Foi selecionado o estado de Santa Catarina para verificar a integração entre os dados do IBGE e o modelo local.
+Foi selecionado Santa Catarina. Os indicadores fornecidos foram: calçada/passeio 79,2%; calçadas sem obstáculos 34,8%; rampas 26,7%; arborização 41,3%.
 
-Os indicadores enviados ao modelo foram:
+Modelo: `Qwen/Qwen2.5-0.5B-Instruct`. Dispositivo: CPU. Resposta: HTTP 200.
 
-- Calçada/passeio: 79,2%.
-- Calçadas sem obstáculos: 34,8%.
-- Rampas: 26,7%.
-- Arborização: 41,3%.
-
-Modelo utilizado: `Qwen/Qwen2.5-0.5B-Instruct`.
-
-Dispositivo: CPU.
-
-Código de resposta da API: HTTP 200.
-
-O modelo produziu o seguinte texto:
+O texto produzido foi:
 
 > A abordagem para essa análise é baseada nos dados fornecidos sobre as condições urbanas de Santa Catarina, especificamente no Sul. A cidade tem uma calçada/passeio de 79.2%, com uma calçada sem obstáculos de 34.8% e uma rampa de 26.7%. As áreas arboriz
 
-O resultado confirmou a execução local do modelo e sua integração com a aplicação.
-
-Foram identificadas duas limitações: a referência ao estado como cidade e a interrupção da última frase. Os três percentuais apresentados correspondem aos indicadores fornecidos.
-
-O teste comprova o funcionamento técnico da geração, mas não a qualidade integral do texto.
+O teste confirmou a integração técnica. Foram identificados dois problemas: referência ao estado como cidade e interrupção da última frase. Os três percentuais apresentados correspondem aos indicadores fornecidos.
 
 ## 6. Testes de sumarização dos textos coletados
 
-Foram realizados testes utilizando quatro categorias dos textos coletados do Mobilize Brasil.
+### Testes anteriores da aplicação integrada
 
 | Categoria | Trechos | Método utilizado | Avaliação |
 |---|---:|---|---|
@@ -75,21 +48,27 @@ Foram realizados testes utilizando quatro categorias dos textos coletados do Mob
 | Obstáculos | 2 | LLM | Extrapolações identificadas na revisão manual |
 | Largura | 1 | Resumo de segurança | Resposta genérica |
 
-Na categoria Obstáculos, o modelo apresentou informações não sustentadas pelas evidências, incluindo referências a áreas rurais, educação e quantidade de rochas.
+Na categoria Obstáculos, foram observadas referências a áreas rurais, educação e quantidade de rochas que não estavam sustentadas pelas evidências. A verificação automática não identificou essas extrapolações.
 
-Essas informações não foram identificadas pela verificação automática de expressões.
+### Comparação experimental em 06/12/2026
 
-Os resultados demonstraram o funcionamento técnico da sumarização e do mecanismo de contingência, mas também evidenciaram limitações na qualidade das respostas.
+O script `03_modeling/comparar_modelos.py` foi executado separadamente da aplicação, sem utilização da saída alternativa. Foram realizadas 12 gerações, distribuídas em três configurações e quatro categorias.
+
+| Configuração | Respostas | Tempo médio de geração |
+|---|---:|---:|
+| Qwen 0.5B — original | 4 | 10,74 s |
+| Qwen 0.5B — curto | 4 | 7,58 s |
+| Qwen 1.5B — curto | 4 | 77,04 s |
+
+Os dois modelos produziram extrapolações. O maior apresentou melhora parcial em duas categorias, sem eliminar erros de interpretação, e foi aproximadamente 10,17 vezes mais lento que o menor com o mesmo prompt curto.
+
+A configuração do modelo de 1.5B com prompt original não consta como executada. Os resultados são exploratórios e não representam um benchmark repetido ou uma avaliação quantitativa da qualidade.
+
+Decisão: manter o Qwen 0.5B como único modelo integrado à aplicação. O modelo maior permanece apenas como alternativa experimental. A análise detalhada encontra-se em [Escolha do modelo](../03_modeling/escolha_modelo.md).
 
 ## 7. Teste de indisponibilidade do modelo
 
-Em 25 de novembro de 2026, foi realizado um teste de indisponibilidade do modelo local.
-
-A pasta contendo os arquivos do Qwen foi renomeada temporariamente.
-
-A API foi executada na porta 8001 para garantir uma nova instância durante o teste.
-
-A consulta à rota GET /ia/status apresentou:
+Em 25/11/2026, a pasta do modelo foi renomeada temporariamente e a API executada na porta 8001. A consulta à rota GET /ia/status apresentou:
 
 ```json
 {
@@ -99,9 +78,7 @@ A consulta à rota GET /ia/status apresentou:
 }
 ```
 
-Em seguida, foi executada uma solicitação à rota POST /ia/resumo-uf.
-
-A API retornou o código HTTP 503 — Service Unavailable.
+A rota POST /ia/resumo-uf retornou HTTP 503:
 
 ```json
 {
@@ -109,50 +86,44 @@ A API retornou o código HTTP 503 — Service Unavailable.
 }
 ```
 
-O resultado confirmou o funcionamento do tratamento de indisponibilidade do modelo.
+O teste confirmou o tratamento da indisponibilidade na versão testada.
 
 ## 8. Avaliação da experiência do usuário
 
-A aplicação reúne diferentes funcionalidades em páginas organizadas por finalidade.
+A aplicação reúne funcionalidades em páginas organizadas por finalidade, com seletores, filtros, gráficos, tabelas e métricas. A interface da sumarização identifica o método utilizado e mantém as evidências originais disponíveis.
 
-Os seletores, filtros, gráficos, tabelas e métricas permitem consultar e comparar informações.
-
-Na sumarização dos textos, o usuário pode verificar o método utilizado e consultar as evidências originais, aumentando a transparência dos resultados.
+A manutenção do modelo menor também considera a experiência de uso em CPU, diante do tempo de geração superior observado no modelo maior.
 
 ## 9. Relação com o problema de negócio
 
-A aplicação reúne informações quantitativas e textuais relacionadas à acessibilidade urbana.
-
-A solução procura facilitar a consulta e a interpretação de indicadores que podem apoiar estudos e discussões sobre planejamento urbano e mobilidade de pedestres.
-
-O projeto está relacionado ao ODS 11 — Cidades e Comunidades Sustentáveis — e principalmente à dimensão Social do ESG.
+A aplicação reúne informações quantitativas e textuais sobre acessibilidade urbana, apoiando estudos e discussões de planejamento urbano e mobilidade de pedestres. Está relacionada ao ODS 11 — Cidades e Comunidades Sustentáveis — e à dimensão Social do ESG.
 
 ## 10. Limitações identificadas
 
-- Capacidade limitada de interpretação do modelo utilizado.
-- Possibilidade de geração de informações não sustentadas pelas evidências.
-- Possibilidade de interrupção das respostas.
-- Verificação automática baseada em expressões específicas.
-- Respostas alternativas genéricas em determinadas categorias.
-- Ausência de avaliação quantitativa da qualidade da sumarização.
-- Diferenças metodológicas entre as fontes de dados.
+- Possibilidade de extrapolações e respostas incompletas no modelo utilizado.
+- Verificação automática por expressões e respostas alternativas genéricas em determinadas categorias.
+- Ausência de avaliação quantitativa da qualidade e comparação experimental limitada.
+- Diferenças metodológicas entre as fontes.
 
-A verificação automática não garante a fidelidade semântica das respostas.
+A verificação automática não garante fidelidade semântica. As evidências originais permanecem como principal referência.
 
-Por esse motivo, os indicadores e os textos originais permanecem disponíveis para conferência.
+## 11. Evidências de funcionamento e testes pendentes
 
-## 11. Evidências de funcionamento
+As capturas devem ser organizadas no diretório `evidencias/`. Os resultados comparativos foram informados pelo script em `03_modeling/resultados_comparacao/` e devem ser preservados e versionados quando disponíveis na cópia local.
 
-As capturas de tela devem ser organizadas no diretório `evidencias`, incluindo a execução do Qwen, a sumarização dos textos, o tratamento do erro HTTP 503 e a apresentação do dashboard.
+| Verificação | Situação |
+|---|---|
+| Execução local dos dois modelos | Confirmada nos registros experimentais |
+| Comparação de desempenho com prompt curto | Realizada |
+| Decisão de manutenção do Qwen 0.5B | Definida |
+| Sumarização extrativa orientada pelo LLM | Melhoria proposta; integração e testes reais pendentes |
+| Regressão da API e do Streamlit após futura alteração | Pendente |
+| Revisão final das demais funcionalidades e evidências | Pendente |
+
+Não são atribuídos resultados positivos a testes que ainda não foram realizados.
 
 ## 12. Conclusão
 
-Os testes realizados confirmaram a integração técnica entre Streamlit, FastAPI, dados do IBGE, informações coletadas por Web Scraping e o modelo de linguagem local.
+Os testes confirmaram a integração técnica entre Streamlit, FastAPI, dados do IBGE, informações coletadas por Web Scraping e o modelo local. A comparação experimental forneceu evidências para manter o Qwen 0.5B, sem incorporar o modelo de 1.5B à aplicação.
 
-A aplicação permite demonstrar as etapas do ciclo de Ciência de Dados, desde o entendimento do problema até a apresentação dos resultados.
-
-A avaliação também permitiu identificar limitações práticas da Inteligência Artificial Generativa, especialmente quanto à fidelidade das respostas produzidas por modelos de pequeno porte.
-
-A solução apresenta características de um protótipo acadêmico funcional, com possibilidades de evolução futura.
-
-A qualidade das sínteses ainda apresenta limitações, e a revisão final das demais funcionalidades do dashboard deve complementar os testes de aceitação.
+A solução apresenta características de protótipo acadêmico funcional, com limitações de qualidade nas sínteses. A revisão final da aplicação e a validação das melhorias propostas devem complementar os testes de aceitação.
