@@ -1,19 +1,41 @@
-# Impacto ESG e ODS 11 — caso de uso
+# Impacto ESG e ODS 11 — plano de ação para Santa Catarina
 
-## Problema e decisão
+## Caso concreto de decisão pública
 
-A falta de infraestrutura acessível pode dificultar o deslocamento de pessoas com deficiência, idosos e outros pedestres. Um gestor estadual responsável por apoiar municípios na melhoria de rotas acessíveis precisa escolher onde iniciar diagnósticos, considerando recursos limitados.
+Um gestor estadual, em cooperação com os municípios, dispõe de recursos limitados para qualificar rotas urbanas. O dashboard utiliza os indicadores de Santa Catarina para orientar diagnósticos, priorizar intervenções e estabelecer metas. O problema é a presença de barreiras à circulação segura e inclusiva, especialmente para pessoas com deficiência e idosos.
 
-Na base de 2022 atualmente versionada, Santa Catarina e Rio Grande do Sul apresentam 26,7% no indicador de rampas, contra 43,4% no Paraná. A diferença é de 16,7 pontos percentuais. Essa comparação permite selecionar Santa Catarina e Rio Grande do Sul para investigação inicial, sem estabelecer prioridade entre os dois estados empatados. O indicador considera os entornos com calçadas, e não a quantidade de rampas ou a extensão de ruas acessíveis. A comparação deve ser confirmada com a reprodução do CSV.
+A base do Censo 2022 contém 2.441.293 domicílios de referência em Santa Catarina. Os indicadores de rampas (26,7%) e de calçadas sem obstáculos (34,8%) justificam iniciar a investigação pelas rotas que ligam moradias a escolas, unidades de saúde, transporte coletivo e serviços públicos. Os demais indicadores orientam ações complementares de segurança, conforto e mobilidade. A seleção de municípios e obras depende de dados locais, vistorias, demanda de usuários vulneráveis, gravidade das barreiras, continuidade das rotas, viabilidade técnica e orçamento.
 
-## Da informação à ação
+## Metas propostas
 
-O gestor solicita dados municipais, identifica rotas com acesso a escolas, unidades de saúde e pontos de transporte e organiza vistorias com participação dos usuários. Depois de verificar barreiras, demanda, critérios técnicos e custos, elabora uma lista de intervenções, reserva orçamento e acompanha a execução. O dashboard apoia a triagem, mas não decide obras individuais.
+Os horizontes são contados a partir do início hipotético do programa. Os valores são propostas acadêmicas ilustrativas, não metas oficiais, projeções ou estimativas de viabilidade; precisam ser recalibrados após atualização do diagnóstico e avaliação de orçamento e capacidade de execução.
 
-Indicadores de acompanhamento propostos: número de travessias vistoriadas; número de rampas implantadas ou adequadas; proporção de rotas vistoriadas que atendem aos critérios técnicos definidos pelo município. Os indicadores são sugestões de acompanhamento, não resultados de obras já realizadas.
+| Indicador | Referência 2022 | 12 meses | 24 meses | 36 meses |
+|---|---:|---:|---:|---:|
+| Calçadas ou passeios | 79,2% | 81% | 84% | 87% |
+| Calçadas sem obstáculos | 34,8% | 38% | 42% | 46% |
+| Rampas | 26,7% | 30% | 35% | 40% |
+| Iluminação pública | 98,2% | 98,5% | 99% | 99% |
+| Arborização | 41,3% | 44% | 48% | 52% |
+| Pontos de ônibus ou van | 12,3% | 13% | 15% | 17% |
+| Vias para bicicleta | 5,6% | 7% | 9% | 12% |
 
-## Relação com ESG e Agenda 2030
+## Plano de ação e acompanhamento
 
-O caso está associado ao pilar Social do ESG e à meta 11.7 do ODS 11, que busca ampliar o acesso universal a espaços públicos seguros, inclusivos, acessíveis e verdes, com atenção a grupos vulneráveis. A melhoria de rotas de pedestres pode contribuir para essa meta. O indicador estadual não é a medida oficial da meta 11.7 e não demonstra causalidade ou impacto já alcançado.
+- 0–12 meses: inventariar rotas e barreiras, consultar usuários, vistoriar, preparar projetos e orçamento e iniciar correções urgentes.
+- 13–24 meses: requalificar passeios e travessias, integrar paradas de transporte, arborização e conexões cicloviárias conforme estudos locais.
+- 25–36 meses: ampliar as rotas, verificar entregas, revisar metas e estabelecer manutenção contínua.
 
-Fontes: [ONU Brasil — ODS 11](https://brasil.un.org/pt-br/sdgs/11), [IBGE — SIDRA 9584](https://sidra.ibge.gov.br/tabela/9584), base `02_data_acquisition_understanding/ufs_streamlit_resumo.csv` e página `pages/impacto.py`.
+O Estado pode coordenar e apoiar tecnicamente; os municípios realizam diagnósticos, projetos, execução, fiscalização e manutenção. Recomenda-se acompanhamento trimestral de entregas físicas e revisão anual de prioridades. Exemplos: metros de passeio qualificado, obstáculos removidos, rampas adequadas, iluminação corrigida, sobrevivência de árvores, paradas conectadas e quilômetros de infraestrutura cicloviária. Um indicador transversal é a proporção de rotas prioritárias vistoriadas que atendem aos critérios técnicos definidos pelo município, antes e depois das intervenções.
+
+Os critérios do Mobilize (largura, irregularidades do piso, inclinação, degraus, obstáculos, rampas, iluminação, sinalização e paisagismo) complementam o checklist de campo. As notas e os textos não são diretamente comparáveis com os indicadores estaduais do IBGE e não são utilizados para criar percentuais estaduais.
+
+## ESG e Agenda 2030
+
+O pilar Social do ESG é contemplado pela proposta de reduzir barreiras, ampliar autonomia e favorecer o acesso seguro aos serviços públicos. A meta 11.7 do ODS 11 trata do acesso universal a espaços públicos seguros, inclusivos, acessíveis e verdes. A integração com transporte coletivo também se relaciona à meta 11.2. A aplicação apresenta um caso de uso de planejamento e monitoramento, não a comprovação de impacto realizado.
+
+## Limitações e fontes
+
+A referência é histórica (2022). Rampas e calçadas sem obstáculos utilizam o total com calçada como denominador; os demais indicadores utilizam a base de domicílios. Os dados não representam percentuais de ruas, extensão de rede, quantidade de rampas ou certificação de conformidade, nem medem oficialmente o cumprimento da meta 11.7. Os indicadores de transporte não demonstram acesso efetivo ou demanda. Não se devem somar os indicadores ou gerar uma nota geral com denominadores distintos. Uma atualização dos percentuais estaduais exige levantamento comparável em metodologia e cobertura; medições operacionais locais acompanham as intervenções sem substituir os dados do IBGE.
+
+Fontes: [IBGE/SIDRA 9584](https://sidra.ibge.gov.br/tabela/9584), [ONU Brasil — ODS 11](https://brasil.un.org/pt-br/sdgs/11), `02_data_acquisition_understanding/ufs_streamlit_resumo.csv`, `pages/impacto.py` e fontes do Mobilize disponibilizadas na página Referências Web.
