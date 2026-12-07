@@ -101,7 +101,7 @@ A aplicação reúne informações quantitativas e textuais sobre acessibilidade
 ## 10. Limitações identificadas
 
 - Possibilidade de extrapolações e respostas incompletas no modelo utilizado.
-- Verificação automática por expressões e respostas alternativas genéricas em determinadas categorias.
+- Na versão anterior, verificação por expressões e respostas alternativas genéricas. Na versão 3.3.0, a validação de IDs não garante relevância semântica.
 - Ausência de avaliação quantitativa da qualidade e comparação experimental limitada.
 - Diferenças metodológicas entre as fontes.
 
@@ -109,21 +109,23 @@ A verificação automática não garante fidelidade semântica. As evidências o
 
 ## 11. Evidências de funcionamento e testes pendentes
 
-As capturas devem ser organizadas no diretório `evidencias/`. Os resultados comparativos foram informados pelo script em `03_modeling/resultados_comparacao/` e devem ser preservados e versionados quando disponíveis na cópia local.
+Os resultados anteriores permanecem como histórico. A versão atual deve ser testada e registrada sem atribuir aprovação antecipada.
 
-| Verificação | Situação |
+| Teste | Resultado a registrar |
 |---|---|
-| Execução local dos dois modelos | Confirmada nos registros experimentais |
-| Comparação de desempenho com prompt curto | Realizada |
-| Decisão de manutenção do Qwen 0.5B | Definida |
-| Sumarização extrativa orientada pelo LLM | Melhoria proposta; integração e testes reais pendentes |
-| Regressão da API e do Streamlit após futura alteração | Pendente |
-| Revisão final das demais funcionalidades e evidências | Pendente |
+| Coleta SIDRA — 27 UFs e sete indicadores | Registrado na auditoria publicada: 27 UFs e zero diferenças |
+| Testes unitários | Registrar saída de `python -m unittest discover -s tests -v` |
+| Mobilize: Rampas, Iluminação, Obstáculos, Largura | Registrar método, relevância, literalidade e contexto |
+| Resumo estadual | Conferir valores, completude e eventuais extrapolações |
+| API: 404, 422, 503 | Registrar testes reais |
+| Caso ESG | Conferir comparação, empates e limitações |
+| Instalação limpa | Registrar ambiente e execução |
+| Layout final | Capturas reais em `evidencias/`, conforme README da pasta |
 
-Não são atribuídos resultados positivos a testes que ainda não foram realizados.
+A integração da versão 3.3.0 foi preparada. Os testes com o Qwen real, a interface e a instalação limpa devem ser registrados após a execução local. A reprodução do SIDRA já consta nos arquivos de auditoria publicados no commit ce3ca97: 27 UFs, zero divergências e origem API.
 
 ## 12. Conclusão
 
 Os testes confirmaram a integração técnica entre Streamlit, FastAPI, dados do IBGE, informações coletadas por Web Scraping e o modelo local. A comparação experimental forneceu evidências para manter o Qwen 0.5B, sem incorporar o modelo de 1.5B à aplicação.
 
-A solução apresenta características de protótipo acadêmico funcional, com limitações de qualidade nas sínteses. A revisão final da aplicação e a validação das melhorias propostas devem complementar os testes de aceitação.
+A solução apresenta características de protótipo acadêmico funcional, com limitações de qualidade nas sínteses. A revisão final da aplicação e a validação integrada da versão 3.3.0 devem complementar os testes de aceitação.

@@ -1,0 +1,474 @@
+[
+  {
+    "teste": "status",
+    "esperado": 200,
+    "status": 200,
+    "resposta": {
+      "modelo": "Qwen/Qwen2.5-0.5B-Instruct",
+      "dispositivo": "cpu",
+      "arquivos_locais": true
+    },
+    "ok": true,
+    "segundos": 0.0
+  },
+  {
+    "teste": "UFs",
+    "esperado": 200,
+    "status": 200,
+    "resposta": [
+      {
+        "Estado": "Rondônia",
+        "Regiao": "Norte",
+        "Domicilios_base": 433853,
+        "Iluminacao_publica_pct": 97.3,
+        "Ponto_onibus_van_pct": 3.5,
+        "Via_bicicleta_pct": 1.0,
+        "Calcada_passeio_pct": 69.5,
+        "Calcadas_sem_obstaculos_pct": 17.8,
+        "Rampas_pct": 18.9,
+        "Arborizacao_com_arvores_pct": 78.9
+      },
+      {
+        "Estado": "Acre",
+        "Regiao": "Norte",
+        "Domicilios_base": 199449,
+        "Iluminacao_publica_pct": 92.8,
+        "Ponto_onibus_van_pct": 8.1,
+        "Via_bicicleta_pct": 3.1,
+        "Calcada_passeio_pct": 73.1,
+        "Calcadas_sem_obstaculos_pct": 8.1,
+        "Rampas_pct": 14.7,
+        "Arborizacao_com_arvores_pct": 42.4
+      },
+      {
+        "Estado": "Amazonas",
+        "Regiao": "Norte",
+        "Domicilios_base": 910645,
+        "Iluminacao_publica_pct": 93.9,
+        "Ponto_onibus_van_pct": 5.0,
+        "Via_bicicleta_pct": 0.6,
+        "Calcada_passeio_pct": 75.9,
+        "Calcadas_sem_obstaculos_pct": 10.6,
+        "Rampas_pct": 8.3,
+        "Arborizacao_com_arvores_pct": 45.3
+      },
+      {
+        "Estado": "Roraima",
+        "Regiao": "Norte",
+        "Domicilios_base": 140433,
+        "Iluminacao_publica_pct": 96.6,
+        "Ponto_onibus_van_pct": 5.0,
+        "Via_bicicleta_pct": 1.3,
+        "Calcada_passeio_pct": 61.8,
+        "Calcadas_sem_obstaculos_pct": 31.8,
+        "Rampas_pct": 25.4,
+        "Arborizacao_com_arvores_pct": 51.3
+      },
+      {
+        "Estado": "Pará",
+        "Regiao": "Norte",
+        "Domicilios_base": 1820955,
+        "Iluminacao_publica_pct": 95.9,
+        "Ponto_onibus_van_pct": 3.4,
+        "Via_bicicleta_pct": 2.2,
+        "Calcada_passeio_pct": 66.3,
+        "Calcadas_sem_obstaculos_pct": 13.9,
+        "Rampas_pct": 11.0,
+        "Arborizacao_com_arvores_pct": 52.1
+      },
+      {
+        "Estado": "Amapá",
+        "Regiao": "Norte",
+        "Domicilios_base": 178903,
+        "Iluminacao_publica_pct": 89.2,
+        "Ponto_onibus_van_pct": 2.6,
+        "Via_bicicleta_pct": 3.3,
+        "Calcada_passeio_pct": 59.3,
+        "Calcadas_sem_obstaculos_pct": 19.9,
+        "Rampas_pct": 26.9,
+        "Arborizacao_com_arvores_pct": 60.8
+      },
+      {
+        "Estado": "Tocantins",
+        "Regiao": "Norte",
+        "Domicilios_base": 422735,
+        "Iluminacao_publica_pct": 98.0,
+        "Ponto_onibus_van_pct": 1.6,
+        "Via_bicicleta_pct": 0.7,
+        "Calcada_passeio_pct": 85.5,
+        "Calcadas_sem_obstaculos_pct": 14.0,
+        "Rampas_pct": 15.8,
+        "Arborizacao_com_arvores_pct": 79.1
+      },
+      {
+        "Estado": "Maranhão",
+        "Regiao": "Nordeste",
+        "Domicilios_base": 1496389,
+        "Iluminacao_publica_pct": 98.3,
+        "Ponto_onibus_van_pct": 3.4,
+        "Via_bicicleta_pct": 0.6,
+        "Calcada_passeio_pct": 78.2,
+        "Calcadas_sem_obstaculos_pct": 6.4,
+        "Rampas_pct": 8.8,
+        "Arborizacao_com_arvores_pct": 52.2
+      },
+      {
+        "Estado": "Piauí",
+        "Regiao": "Nordeste",
+        "Domicilios_base": 736296,
+        "Iluminacao_publica_pct": 98.0,
+        "Ponto_onibus_van_pct": 4.4,
+        "Via_bicicleta_pct": 1.5,
+        "Calcada_passeio_pct": 83.6,
+        "Calcadas_sem_obstaculos_pct": 6.2,
+        "Rampas_pct": 10.4,
+        "Arborizacao_com_arvores_pct": 66.8
+      },
+      {
+        "Estado": "Ceará",
+        "Regiao": "Nordeste",
+        "Domicilios_base": 2304260,
+        "Iluminacao_publica_pct": 98.3,
+        "Ponto_onibus_van_pct": 6.0,
+        "Via_bicicleta_pct": 3.3,
+        "Calcada_passeio_pct": 85.4,
+        "Calcadas_sem_obstaculos_pct": 13.2,
+        "Rampas_pct": 8.8,
+        "Arborizacao_com_arvores_pct": 68.9
+      },
+      {
+        "Estado": "Rio Grande do Norte",
+        "Regiao": "Nordeste",
+        "Domicilios_base": 922961,
+        "Iluminacao_publica_pct": 98.5,
+        "Ponto_onibus_van_pct": 4.1,
+        "Via_bicicleta_pct": 0.9,
+        "Calcada_passeio_pct": 87.1,
+        "Calcadas_sem_obstaculos_pct": 13.0,
+        "Rampas_pct": 16.8,
+        "Arborizacao_com_arvores_pct": 66.1
+      },
+      {
+        "Estado": "Paraíba",
+        "Regiao": "Nordeste",
+        "Domicilios_base": 1095213,
+        "Iluminacao_publica_pct": 98.2,
+        "Ponto_onibus_van_pct": 5.2,
+        "Via_bicicleta_pct": 1.6,
+        "Calcada_passeio_pct": 85.9,
+        "Calcadas_sem_obstaculos_pct": 12.1,
+        "Rampas_pct": 11.1,
+        "Arborizacao_com_arvores_pct": 64.7
+      },
+      {
+        "Estado": "Pernambuco",
+        "Regiao": "Nordeste",
+        "Domicilios_base": 2676940,
+        "Iluminacao_publica_pct": 97.4,
+        "Ponto_onibus_van_pct": 5.5,
+        "Via_bicicleta_pct": 1.9,
+        "Calcada_passeio_pct": 71.7,
+        "Calcadas_sem_obstaculos_pct": 12.4,
+        "Rampas_pct": 9.0,
+        "Arborizacao_com_arvores_pct": 49.1
+      },
+      {
+        "Estado": "Alagoas",
+        "Regiao": "Nordeste",
+        "Domicilios_base": 826039,
+        "Iluminacao_publica_pct": 98.5,
+        "Ponto_onibus_van_pct": 4.3,
+        "Via_bicicleta_pct": 1.0,
+        "Calcada_passeio_pct": 85.9,
+        "Calcadas_sem_obstaculos_pct": 14.4,
+        "Rampas_pct": 14.6,
+        "Arborizacao_com_arvores_pct": 45.8
+      },
+      {
+        "Estado": "Sergipe",
+        "Regiao": "Nordeste",
+        "Domicilios_base": 616835,
+        "Iluminacao_publica_pct": 98.3,
+        "Ponto_onibus_van_pct": 5.9,
+        "Via_bicicleta_pct": 2.4,
+        "Calcada_passeio_pct": 90.4,
+        "Calcadas_sem_obstaculos_pct": 13.9,
+        "Rampas_pct": 20.2,
+        "Arborizacao_com_arvores_pct": 38.7
+      },
+      {
+        "Estado": "Bahia",
+        "Regiao": "Nordeste",
+        "Domicilios_base": 3799790,
+        "Iluminacao_publica_pct": 97.5,
+        "Ponto_onibus_van_pct": 4.0,
+        "Via_bicicleta_pct": 1.4,
+        "Calcada_passeio_pct": 74.4,
+        "Calcadas_sem_obstaculos_pct": 18.0,
+        "Rampas_pct": 12.1,
+        "Arborizacao_com_arvores_pct": 48.4
+      },
+      {
+        "Estado": "Minas Gerais",
+        "Regiao": "Sudeste",
+        "Domicilios_base": 6628872,
+        "Iluminacao_publica_pct": 98.4,
+        "Ponto_onibus_van_pct": 12.0,
+        "Via_bicicleta_pct": 1.0,
+        "Calcada_passeio_pct": 90.8,
+        "Calcadas_sem_obstaculos_pct": 17.9,
+        "Rampas_pct": 16.6,
+        "Arborizacao_com_arvores_pct": 64.5
+      },
+      {
+        "Estado": "Espírito Santo",
+        "Regiao": "Sudeste",
+        "Domicilios_base": 1232659,
+        "Iluminacao_publica_pct": 98.0,
+        "Ponto_onibus_van_pct": 10.9,
+        "Via_bicicleta_pct": 2.5,
+        "Calcada_passeio_pct": 79.8,
+        "Calcadas_sem_obstaculos_pct": 22.1,
+        "Rampas_pct": 22.1,
+        "Arborizacao_com_arvores_pct": 56.1
+      },
+      {
+        "Estado": "Rio de Janeiro",
+        "Regiao": "Sudeste",
+        "Domicilios_base": 5987263,
+        "Iluminacao_publica_pct": 96.7,
+        "Ponto_onibus_van_pct": 11.9,
+        "Via_bicicleta_pct": 2.8,
+        "Calcada_passeio_pct": 80.2,
+        "Calcadas_sem_obstaculos_pct": 25.6,
+        "Rampas_pct": 16.2,
+        "Arborizacao_com_arvores_pct": 62.7
+      },
+      {
+        "Estado": "São Paulo",
+        "Regiao": "Sudeste",
+        "Domicilios_base": 15502411,
+        "Iluminacao_publica_pct": 97.6,
+        "Ponto_onibus_van_pct": 12.2,
+        "Via_bicicleta_pct": 2.4,
+        "Calcada_passeio_pct": 92.1,
+        "Calcadas_sem_obstaculos_pct": 29.5,
+        "Rampas_pct": 17.3,
+        "Arborizacao_com_arvores_pct": 74.9
+      },
+      {
+        "Estado": "Paraná",
+        "Regiao": "Sul",
+        "Domicilios_base": 3729182,
+        "Iluminacao_publica_pct": 98.4,
+        "Ponto_onibus_van_pct": 10.4,
+        "Via_bicicleta_pct": 2.1,
+        "Calcada_passeio_pct": 88.8,
+        "Calcadas_sem_obstaculos_pct": 31.7,
+        "Rampas_pct": 43.4,
+        "Arborizacao_com_arvores_pct": 83.1
+      },
+      {
+        "Estado": "Santa Catarina",
+        "Regiao": "Sul",
+        "Domicilios_base": 2441293,
+        "Iluminacao_publica_pct": 98.2,
+        "Ponto_onibus_van_pct": 12.3,
+        "Via_bicicleta_pct": 5.6,
+        "Calcada_passeio_pct": 79.2,
+        "Calcadas_sem_obstaculos_pct": 34.8,
+        "Rampas_pct": 26.7,
+        "Arborizacao_com_arvores_pct": 41.3
+      },
+      {
+        "Estado": "Rio Grande do Sul",
+        "Regiao": "Sul",
+        "Domicilios_base": 3708102,
+        "Iluminacao_publica_pct": 97.3,
+        "Ponto_onibus_van_pct": 15.2,
+        "Via_bicicleta_pct": 1.7,
+        "Calcada_passeio_pct": 83.2,
+        "Calcadas_sem_obstaculos_pct": 37.1,
+        "Rampas_pct": 26.7,
+        "Arborizacao_com_arvores_pct": 77.1
+      },
+      {
+        "Estado": "Mato Grosso do Sul",
+        "Regiao": "Centro-Oeste",
+        "Domicilios_base": 864307,
+        "Iluminacao_publica_pct": 98.9,
+        "Ponto_onibus_van_pct": 6.4,
+        "Via_bicicleta_pct": 1.1,
+        "Calcada_passeio_pct": 85.0,
+        "Calcadas_sem_obstaculos_pct": 28.5,
+        "Rampas_pct": 49.3,
+        "Arborizacao_com_arvores_pct": 92.5
+      },
+      {
+        "Estado": "Mato Grosso",
+        "Regiao": "Centro-Oeste",
+        "Domicilios_base": 1092596,
+        "Iluminacao_publica_pct": 98.2,
+        "Ponto_onibus_van_pct": 3.2,
+        "Via_bicicleta_pct": 1.4,
+        "Calcada_passeio_pct": 83.2,
+        "Calcadas_sem_obstaculos_pct": 33.4,
+        "Rampas_pct": 27.4,
+        "Arborizacao_com_arvores_pct": 80.9
+      },
+      {
+        "Estado": "Goiás",
+        "Regiao": "Centro-Oeste",
+        "Domicilios_base": 2384064,
+        "Iluminacao_publica_pct": 99.0,
+        "Ponto_onibus_van_pct": 3.8,
+        "Via_bicicleta_pct": 1.0,
+        "Calcada_passeio_pct": 93.0,
+        "Calcadas_sem_obstaculos_pct": 23.6,
+        "Rampas_pct": 19.1,
+        "Arborizacao_com_arvores_pct": 82.2
+      },
+      {
+        "Estado": "Distrito Federal",
+        "Regiao": "Centro-Oeste",
+        "Domicilios_base": 951851,
+        "Iluminacao_publica_pct": 93.7,
+        "Ponto_onibus_van_pct": 8.2,
+        "Via_bicicleta_pct": 4.4,
+        "Calcada_passeio_pct": 93.5,
+        "Calcadas_sem_obstaculos_pct": 25.0,
+        "Rampas_pct": 36.2,
+        "Arborizacao_com_arvores_pct": 84.9
+      }
+    ],
+    "ok": true,
+    "segundos": 0.02
+  },
+  {
+    "teste": "Mobilize Rampas",
+    "esperado": 200,
+    "status": 200,
+    "resposta": {
+      "categoria": "Rampas",
+      "quantidade_trechos": 2,
+      "modelo": "Qwen/Qwen2.5-0.5B-Instruct",
+      "dispositivo": "cpu",
+      "metodo_resumo": "Resumo de segurança baseado nas evidências",
+      "trechos": [
+        "Enfim, cidades são feitas para pessoas, e estas primordialmente caminham. A necessidade de calçadas de qualidade vale para todos: jovens, adultos e também para crianças, idosos e pessoas com deficiência física, que demandam pavimentos bem nivelados, sem buracos, e dotados de rampas de acesso para cadeiras de rodas.",
+        "Para o lançamento da campanha Calçadas do Brasil, a equipe do Mobilize preparou um levantamento sobre a situação das calçadas em pontos-chave de algumas capitais do Brasil: Porto Alegre, Curitiba, São Paulo, Belo Horizonte, Rio de Janeiro, Goiânia, Brasília, Salvador, Fortaleza, Natal, Recife e Manaus. No trabalho foram observados os seguintes itens, atribuindo-se notas de zero a dez: - Irregularidades no piso - Largura mínima de 1,20 m, conforme norma ABNT - Degraus que dificultam a circulação - Outros obstáculos, como postes, telefones públicos, lixeiras, bancas de ambulantes e de jornais, entulhos etc. - Existência de rampas de acessibilidade - Iluminação adequada da calçada - Sinalização para pedestres - Paisagismo para proteção e conforto"
+      ],
+      "resumo": "Os textos destacam a necessidade de calçadas de qualidade, com pavimentos bem nivelados, sem buracos e com rampas de acesso para cadeiras de rodas. O levantamento também considera critérios como irregularidades no piso, largura mínima, degraus, obstáculos, rampas de acessibilidade, iluminação, sinalização e paisagismo."
+    },
+    "ok": false,
+    "segundos": 22.63
+  },
+  {
+    "teste": "Mobilize Iluminação",
+    "esperado": 200,
+    "status": 200,
+    "resposta": {
+      "categoria": "Iluminação",
+      "quantidade_trechos": 1,
+      "modelo": "Qwen/Qwen2.5-0.5B-Instruct",
+      "dispositivo": "cpu",
+      "metodo_resumo": "Resumo de segurança baseado nas evidências",
+      "trechos": [
+        "Para o lançamento da campanha Calçadas do Brasil, a equipe do Mobilize preparou um levantamento sobre a situação das calçadas em pontos-chave de algumas capitais do Brasil: Porto Alegre, Curitiba, São Paulo, Belo Horizonte, Rio de Janeiro, Goiânia, Brasília, Salvador, Fortaleza, Natal, Recife e Manaus. No trabalho foram observados os seguintes itens, atribuindo-se notas de zero a dez: - Irregularidades no piso - Largura mínima de 1,20 m, conforme norma ABNT - Degraus que dificultam a circulação - Outros obstáculos, como postes, telefones públicos, lixeiras, bancas de ambulantes e de jornais, entulhos etc. - Existência de rampas de acessibilidade - Iluminação adequada da calçada - Sinalização para pedestres - Paisagismo para proteção e conforto"
+      ],
+      "resumo": "Os textos selecionados apresentam informações relacionadas à categoria Iluminação. A síntese deve ser interpretada juntamente com os 1 trechos originais exibidos no painel."
+    },
+    "ok": false,
+    "segundos": 15.26
+  },
+  {
+    "teste": "Mobilize Obstáculos",
+    "esperado": 200,
+    "status": 200,
+    "resposta": {
+      "categoria": "Obstáculos",
+      "quantidade_trechos": 2,
+      "modelo": "Qwen/Qwen2.5-0.5B-Instruct",
+      "dispositivo": "cpu",
+      "metodo_resumo": "LLM - primeira resposta validada",
+      "trechos": [
+        "Para o lançamento da campanha Calçadas do Brasil, a equipe do Mobilize preparou um levantamento sobre a situação das calçadas em pontos-chave de algumas capitais do Brasil: Porto Alegre, Curitiba, São Paulo, Belo Horizonte, Rio de Janeiro, Goiânia, Brasília, Salvador, Fortaleza, Natal, Recife e Manaus. No trabalho foram observados os seguintes itens, atribuindo-se notas de zero a dez: - Irregularidades no piso - Largura mínima de 1,20 m, conforme norma ABNT - Degraus que dificultam a circulação - Outros obstáculos, como postes, telefones públicos, lixeiras, bancas de ambulantes e de jornais, entulhos etc. - Existência de rampas de acessibilidade - Iluminação adequada da calçada - Sinalização para pedestres - Paisagismo para proteção e conforto",
+        "Outros indicadores de conforto para o pedestre, como o nível de ruído e a poluição atmosférica, não foram considerados, pois exigiriam ferramental técnico não disponível. O levantamento procurou coletar dados observáveis por qualquer pessoa que caminhe e observe o ambiente urbano. Assim, o mesmo formulário usado pelos correspondentes do Mobilize estará disponível para o público, que poderá avaliar as calçadas de outras cidades e publicar os resultados no endereço www.mobilize.org.br . Para a avaliação, foram escolhidas ruas e áreas com alta circulação de pedestres, como estações de transportes, proximidades de hospitais e ruas comerciais. As áreas avaliadas são todas de urbanização bem antiga, superior a 50 anos, e já passaram por processos de renovação de infraestrutura. Nas doze cidades avaliadas, os resultados mostraram grande disparidade entre bairros e regiões. Numa mesma cidade, como Fortaleza, algumas ruas obtiveram nota média acima de 9, como a av. Bezerra de Menezes, enquanto a região central da capital cearense ficou com a média 5,38, bem abaixo da nota 7, que foi considerada a mínima para uma calçada de boa qualidade. No Recife, enquanto as calçadas da Praia de Boa Viagem obtiveram nota 8,50, a rua do Hospício, no Centro, ficou com média 3,00. Em São Paulo, enquanto a avenida Paulista tem uma calçada nota 10, a rua Darzan, em Santana, ficou com a nota 3,13, e a região da rua 25 de Março, no Centro, obteve média 5,14. E num mesmo quarteirão, no entorno da estação Santa Cruz do metrô, há calçadas bem cuidadas, com notas 8,75, e outras cheias de falhas e obstáculos, que levaram nota 5,63. De forma geral, em todas as cidades avaliadas constatou-se certo descaso das autoridades quanto à conservação das calçadas, especialmente por conta das frequentes obras realizadas por concessionárias de serviços de água, gás, energia e telefonia. Raramente após uma obra a calçada é restaurada conforme seu padrão de qualidade original, o que resulta em feias cicatrizes, desnivelamentos ou simplesmente em buracos abandonados ao sabor do tempo."
+      ],
+      "resumo": "Os textos destacam a necessidade de melhorias na conservação das calçadas, especialmente em áreas rurais e urbanas, com foco em questões como infraestrutura, segurança, conforto e educação. O levantamento também inclui critérios como a quantidade de rochas, a presença de postes, telefones públicos e outros obstáculos, além de medidas como iluminação adequada, sinalização para pedestres e paisagismo para proteção e conforto."
+    },
+    "ok": false,
+    "segundos": 9.43
+  },
+  {
+    "teste": "Mobilize Largura",
+    "esperado": 200,
+    "status": 200,
+    "resposta": {
+      "categoria": "Largura",
+      "quantidade_trechos": 1,
+      "modelo": "Qwen/Qwen2.5-0.5B-Instruct",
+      "dispositivo": "cpu",
+      "metodo_resumo": "Resumo de segurança baseado nas evidências",
+      "trechos": [
+        "Para o lançamento da campanha Calçadas do Brasil, a equipe do Mobilize preparou um levantamento sobre a situação das calçadas em pontos-chave de algumas capitais do Brasil: Porto Alegre, Curitiba, São Paulo, Belo Horizonte, Rio de Janeiro, Goiânia, Brasília, Salvador, Fortaleza, Natal, Recife e Manaus. No trabalho foram observados os seguintes itens, atribuindo-se notas de zero a dez: - Irregularidades no piso - Largura mínima de 1,20 m, conforme norma ABNT - Degraus que dificultam a circulação - Outros obstáculos, como postes, telefones públicos, lixeiras, bancas de ambulantes e de jornais, entulhos etc. - Existência de rampas de acessibilidade - Iluminação adequada da calçada - Sinalização para pedestres - Paisagismo para proteção e conforto"
+      ],
+      "resumo": "Os textos selecionados apresentam informações relacionadas à categoria Largura. A síntese deve ser interpretada juntamente com os 1 trechos originais exibidos no painel."
+    },
+    "ok": false,
+    "segundos": 8.96
+  },
+  {
+    "teste": "resumo SC",
+    "esperado": 200,
+    "status": 200,
+    "resposta": {
+      "estado": "Santa Catarina",
+      "regiao": "Sul",
+      "modelo": "Qwen/Qwen2.5-0.5B-Instruct",
+      "dispositivo": "cpu",
+      "indicadores": {
+        "calcada_passeio_pct": 79.2,
+        "calcadas_sem_obstaculos_pct": 34.8,
+        "rampas_pct": 26.7,
+        "arborizacao_com_arvores_pct": 41.3
+      },
+      "resumo": "A abordagem para essa análise é baseada nos dados fornecidos sobre as condições urbanas de Santa Catarina, especificamente no Sul. A cidade tem uma calçada/passeio de 79.2%, com uma calçada sem obstáculos de 34.8% e uma rampa de 26.7%. As áreas arboriz"
+    },
+    "ok": true,
+    "segundos": 7.74
+  },
+  {
+    "teste": "categoria inexistente",
+    "esperado": 404,
+    "status": 404,
+    "resposta": {
+      "detail": "Categoria não encontrada nos textos do Mobilize."
+    },
+    "ok": true,
+    "segundos": 0.01
+  },
+  {
+    "teste": "entrada inválida",
+    "esperado": 422,
+    "status": 422,
+    "resposta": {
+      "detail": [
+        {
+          "type": "string_too_short",
+          "loc": [
+            "body",
+            "categoria"
+          ],
+          "msg": "String should have at least 2 characters",
+          "input": "",
+          "ctx": {
+            "min_length": 2
+          }
+        }
+      ]
+    },
+    "ok": true,
+    "segundos": 0.03
+  }
+]

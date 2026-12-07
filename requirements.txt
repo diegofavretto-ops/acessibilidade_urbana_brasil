@@ -7,3 +7,4 @@ uvicorn
 transformers>=4.37,<6
 torch
 huggingface_hub
+pydantic>=2,<3

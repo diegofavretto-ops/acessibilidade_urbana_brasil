@@ -87,9 +87,9 @@ O modelo pode transformar um critério como `existência de rampas de acessibili
 
 ## 9. Estratégia adotada para reduzir extrapolações
 
-A versão atual da aplicação utiliza uma verificação por expressões específicas, uma segunda tentativa de geração e uma saída alternativa quando a verificação falha. A interface identifica o método utilizado e disponibiliza os textos originais. Essa verificação não constitui validação semântica completa.
+No Mobilize, o Qwen 0.5B seleciona um ou dois IDs de unidades de evidência recuperadas da categoria. Python valida o formato, a faixa e a ausência de duplicidades e copia literalmente as unidades escolhidas. Se duas tentativas falharem, apresenta os textos originais com aviso de contingência. A seleção não garante relevância semântica ou completude. O resumo estadual permanece com geração livre e deve ser conferido com os dados.
 
-Como evolução, propõe-se selecionar evidências mais relevantes e testar a sumarização extrativa orientada pelo LLM, evitando resumos fixos por categoria. Essa melhoria ainda requer integração e testes no ambiente local e não é considerada concluída nesta atualização documental.
+A integração da versão 3.3.0 foi preparada. Os testes com o Qwen real, a interface e a instalação limpa devem ser registrados após a execução local. A reprodução do SIDRA já consta nos arquivos de auditoria publicados no commit ce3ca97: 27 UFs, zero divergências e origem API.
 
 ## 10. Engenharia de Prompt
 

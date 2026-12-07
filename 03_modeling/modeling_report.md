@@ -73,11 +73,9 @@ Considerando a persistência de imprecisões e a diferença de desempenho, optou
 
 ## 9. Estratégia de contingência
 
-Na implementação atual, quando a resposta apresenta expressões previamente definidas como problemáticas, o modelo recebe uma segunda solicitação de geração. Se a segunda resposta também apresentar essas expressões, a aplicação utiliza uma saída alternativa.
+No Mobilize, o Qwen 0.5B seleciona um ou dois IDs de unidades de evidência recuperadas da categoria. Python valida o formato, a faixa e a ausência de duplicidades e copia literalmente as unidades escolhidas. Se duas tentativas falharem, apresenta os textos originais com aviso de contingência. A seleção não garante relevância semântica ou completude. O resumo estadual permanece com geração livre e deve ser conferido com os dados.
 
-No teste anterior da categoria Rampas, o mecanismo foi acionado e a interface identificou o resumo de segurança. O mecanismo não constitui validação semântica completa.
-
-Como próxima melhoria, propõe-se reduzir o contexto e utilizar sumarização extrativa orientada pelo LLM, mantendo as evidências originais e evitando resumos fixos por categoria. A integração e os testes reais dessa abordagem permanecem pendentes.
+A integração da versão 3.3.0 foi preparada. Os testes com o Qwen real, a interface e a instalação limpa devem ser registrados após a execução local. A reprodução do SIDRA já consta nos arquivos de auditoria publicados no commit ce3ca97: 27 UFs, zero divergências e origem API.
 
 ## 10. Integração com a aplicação
 
@@ -99,8 +97,8 @@ A aplicação pode auxiliar estudos e planejamento urbano, sem substituir avalia
 - Capacidade reduzida de interpretação e possibilidade de extrapolações e truncamentos.
 - Quantidade limitada de textos e diferenças metodológicas entre as fontes.
 - Execução em CPU e comparação experimental exploratória, sem repetição.
-- Verificação atual baseada em expressões específicas, sem garantia de fidelidade semântica.
-- Sumarização extrativa ainda sujeita à implementação e validação integrada.
+- Validação de IDs sem garantia de relevância semântica.
+- Sumarização extrativa sujeita à validação integrada.
 
 ## 13. Conclusão
 

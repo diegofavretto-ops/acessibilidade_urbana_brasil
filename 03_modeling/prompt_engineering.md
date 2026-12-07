@@ -48,9 +48,9 @@ RESPOSTA:
 """
 ```
 
-O prompt completo da versão atual está em `api.py`.
+O exemplo acima pertence à geração livre anterior; o prompt extrativo atual está em `sumarizacao.py`.
 
-## 7. Refinamento dos prompts
+## 7. Refinamento dos prompts — histórico da geração livre
 
 ### Primeiro teste
 
@@ -88,37 +88,29 @@ A configuração de 1.5B com prompt original não foi executada nos registros di
 
 A decisão foi manter o modelo de 0.5B e concentrar os próximos refinamentos na seleção das evidências e na redução do contexto, em vez de aumentar o tamanho do LLM.
 
-## 8. Verificação programática
+## 8. Verificação programática — versão atual
 
-A função `resumo_tem_extrapolacao()` procura expressões como falta de rampas, ausência de rampas, problemas de calçadas, irregularidades na infraestrutura e deficiências encontradas.
-
-O fluxo atual combina construção do prompt, geração pelo Qwen, verificação de expressões, segunda tentativa quando necessária e apresentação da resposta ou saída alternativa.
-
-A verificação não constitui avaliação semântica completa e não identifica todas as afirmações incorretas.
+No Mobilize, o Qwen 0.5B seleciona um ou dois IDs de unidades de evidência recuperadas da categoria. Python valida o formato, a faixa e a ausência de duplicidades e copia literalmente as unidades escolhidas. Se duas tentativas falharem, apresenta os textos originais com aviso de contingência. A seleção não garante relevância semântica ou completude. O resumo estadual permanece com geração livre e deve ser conferido com os dados.
 
 ## 9. Prompt de correção
 
-Quando a primeira resposta apresenta uma expressão verificada, a API envia os textos originais, a resposta anterior, uma solicitação de correção e regras adicionais para evitar as interpretações identificadas.
+A segunda tentativa reforça o formato e os limites dos IDs.
 
 ## 10. Saída alternativa
 
-A função `gerar_resumo_seguro()` retorna uma síntese previamente elaborada para Rampas ou uma mensagem conservadora para as demais categorias. A saída não é uma nova geração do LLM. A interface informa quando ela é utilizada.
+A contingência apresenta o material original, não um resumo fixo.
 
-## 11. Resultado observado
+## 11. Validação
 
-No teste anterior de Rampas, o sistema recuperou dois trechos, executou o Qwen 0.5B em CPU e apresentou o método `Resumo de segurança baseado nas evidências`. O resultado confirmou o funcionamento da contingência, mas não comprovou que o LLM produziu uma síntese fiel.
+A integração da versão 3.3.0 foi preparada. Os testes com o Qwen real, a interface e a instalação limpa devem ser registrados após a execução local. A reprodução do SIDRA já consta nos arquivos de auditoria publicados no commit ce3ca97: 27 UFs, zero divergências e origem API.
 
 ## 12. Transparência e rastreabilidade
 
-O campo `metodo_resumo` identifica a primeira resposta aceita pela verificação, a resposta corrigida ou o resumo de segurança. Os textos originais permanecem disponíveis para conferência.
+O campo `metodo_resumo` informa o método efetivamente utilizado e as fontes permanecem disponíveis.
 
-## 13. Limitações e próxima melhoria
+## 13. Limitações
 
-Os experimentos demonstraram que tanto o modelo menor quanto o maior podem produzir afirmações não sustentadas. A verificação por expressões não garante fidelidade, e a saída fixa de Rampas depende dos textos existentes no momento do desenvolvimento.
-
-Como evolução, propõe-se selecionar unidades de evidência relevantes, solicitar ao Qwen 0.5B uma seleção extrativa e recuperar a redação diretamente da fonte. Se a seleção falhar, a aplicação poderá apresentar as evidências originais, sem uma síntese inventada ou fixa por categoria.
-
-Essa proposta ainda requer integração e validação com o modelo real. Não é apresentada como funcionalidade já implementada ou aprovada. A geração de resumos estaduais permanece sujeita às limitações anteriores.
+A seleção pode não representar todo o contexto. A geração estadual continua sujeita a extrapolações.
 
 ## 14. Relação com o ODS 11
 

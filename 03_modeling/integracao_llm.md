@@ -58,35 +58,27 @@ Recebe uma categoria, por exemplo `{"categoria": "Rampas"}`. A API seleciona os 
 
 ## 7. Sumarização automatizada
 
-Na versão atual, o Streamlit envia a categoria à FastAPI, que seleciona os textos do CSV, constrói o prompt, executa o Qwen e verifica a resposta. O resultado retorna à interface, onde os textos originais permanecem disponíveis.
+No Mobilize, o Qwen 0.5B seleciona um ou dois IDs de unidades de evidência recuperadas da categoria. Python valida o formato, a faixa e a ausência de duplicidades e copia literalmente as unidades escolhidas. Se duas tentativas falharem, apresenta os textos originais com aviso de contingência. A seleção não garante relevância semântica ou completude. O resumo estadual permanece com geração livre e deve ser conferido com os dados.
 
 ## 8. Engenharia de Prompt
 
-Os prompts orientam o modelo a utilizar somente as evidências fornecidas, não acrescentar fatos externos, não transformar critérios avaliados em problemas constatados, evitar recomendações não solicitadas e produzir uma resposta curta em português.
+O módulo `sumarizacao.py` constrói o prompt com evidências numeradas e solicita apenas IDs (até 16 novos tokens por tentativa).
 
 ## 9. Avaliação das respostas geradas
 
-Em testes da categoria Rampas, o modelo apresentou a expressão `falta de rampas`, embora a fonte mencionasse a existência de rampas como critério avaliado. Isso demonstrou que instruções específicas não garantem fidelidade.
-
-A comparação com o modelo maior revelou que esse problema também ocorre no Qwen 1.5B. Portanto, aumentar o tamanho do modelo não foi considerado uma solução suficiente para o projeto.
+A comparação exploratória da geração livre está documentada em `escolha_modelo.md`. Ambos os modelos apresentaram limitações.
 
 ## 10. Verificação programática
 
-A implementação atual em `api.py` utiliza a função `resumo_tem_extrapolacao()` para procurar expressões previamente definidas. Se uma dessas expressões é encontrada, o modelo recebe um prompt de correção.
-
-Caso a segunda resposta também apresente as expressões verificadas, a função `gerar_resumo_seguro()` fornece uma saída alternativa. Para Rampas, existe uma síntese previamente elaborada; para outras categorias, uma mensagem conservadora que orienta a consulta aos textos originais.
-
-Essa verificação não constitui validação semântica completa.
+A validação de IDs controla a forma da saída, não a relevância semântica.
 
 ## 11. Transparência na apresentação dos resultados
 
-O campo `metodo_resumo` informa se a resposta corresponde à primeira geração aceita pela verificação, à resposta corrigida ou ao resumo de segurança. A interface diferencia uma saída alternativa de uma resposta do LLM e mantém as evidências disponíveis.
+O campo `metodo_resumo` distingue primeira seleção válida, seleção corrigida e contingência. A interface apresenta as evidências.
 
-## 12. Resultado observado
+## 12. Validação da nova integração
 
-No teste anterior de Rampas, foram recuperados dois trechos, com execução em CPU e modelo Qwen 0.5B. O método apresentado foi `Resumo de segurança baseado nas evidências`.
-
-O texto apresentado mencionou a necessidade de calçadas de qualidade e os critérios do levantamento. Não foi gerado diretamente pelo LLM, pois as respostas anteriores não passaram pela verificação programática.
+A integração da versão 3.3.0 foi preparada. Os testes com o Qwen real, a interface e a instalação limpa devem ser registrados após a execução local. A reprodução do SIDRA já consta nos arquivos de auditoria publicados no commit ce3ca97: 27 UFs, zero divergências e origem API.
 
 ## 13. Validação com Pydantic
 
@@ -122,9 +114,7 @@ Ambos os processos devem permanecer em execução para as funcionalidades de IA.
 
 ## 16. Limitações e possibilidades de melhoria
 
-O modelo pode apresentar dificuldades de interpretação, extrapolações e truncamentos. A verificação por expressões não substitui avaliação humana. A síntese alternativa de Rampas depende dos textos conhecidos na época de desenvolvimento.
-
-A comparação experimental entre os modelos já foi realizada de forma exploratória. A próxima melhoria proposta consiste em selecionar evidências relevantes, testar a sumarização extrativa orientada pelo modelo menor e eliminar respostas fixas por categoria. Essas alterações ainda requerem integração e teste real, não fazendo parte da versão de código descrita neste documento.
+A seleção pode omitir contexto e escolher frases irrelevantes. O resumo estadual mantém geração livre. A avaliação da nova integração com o Qwen real está pendente.
 
 ## 17. Conclusão
 

@@ -6,6 +6,7 @@ import requests
 import streamlit as st
 
 from comum import carregar_dados_mobilize, carregar_mobilize_panorama
+from sumarizacao import METODO_LLM, METODO_CORRIGIDO, METODO_FALLBACK
 
 
 df_mobilize = carregar_dados_mobilize()
@@ -27,7 +28,10 @@ criterios_mobilize = {
     "Nota média geral": "Media",
 }
 
-categorias_panorama = (df_panorama["Categorias"].str.split("; ").explode().dropna().drop_duplicates().sort_values().tolist())
+categorias = df_panorama["Categorias"].fillna("").apply(
+    lambda valor: [p.strip() for p in str(valor).split(";") if p.strip()]
+)
+categorias_panorama = sorted(set(c for lista in categorias for c in lista))
 
 aba_notas, aba_textos, aba_ia = st.tabs(["Avaliações das calçadas", "Panorama textual", "Síntese com IA local"])
 
@@ -88,7 +92,7 @@ with aba_textos:
     if categoria_escolhida == "Todas":
         df_filtrado = df_panorama.copy()
     else:
-        df_filtrado = df_panorama[df_panorama["Categorias"].fillna("").str.split("; ").apply(lambda categorias: categoria_escolhida in categorias)]
+        df_filtrado = df_panorama[categorias.apply(lambda lista: categoria_escolhida in lista)]
     col1, col2 = st.columns(2)
     col1.metric("Trechos do recorte", len(df_filtrado))
     col2.metric("Total de trechos coletados", len(df_panorama))
@@ -99,7 +103,7 @@ with aba_textos:
     esquerda, direita = st.columns(2)
     with esquerda:
         st.markdown("**Categorias mais mencionadas no conjunto coletado**")
-        frequencia_categorias = df_panorama["Categorias"].str.split("; ").explode().value_counts().rename_axis("Categoria").reset_index(name="Frequência")
+        frequencia_categorias = categorias.explode().dropna().value_counts().rename_axis("Categoria").reset_index(name="Frequência")
         if not frequencia_categorias.empty:
             st.bar_chart(frequencia_categorias, x="Categoria", y="Frequência", horizontal=True, sort="-Frequência", height=360)
             with st.expander("Ver frequências das categorias"):
@@ -119,30 +123,32 @@ with aba_textos:
     st.subheader("Textos originais")
     st.dataframe(df_filtrado[["Categorias", "Texto"]], hide_index=True, use_container_width=True)
 
-# A geração de IA continua usando a mesma rota, parâmetros, modelo e tratamento
-# de contingência. Apenas a organização da interface foi ajustada.
+# O modelo seleciona evidências; a API copia os textos originais.
 with aba_ia:
     st.subheader("Sumarização dos textos com IA local")
-    st.caption("O resultado é complementar. A verificação automática por expressões não garante fidelidade semântica.")
+    st.caption("O Qwen seleciona evidências da fonte. A seleção pode ser incompleta ou pouco relevante; confira o contexto original.")
     with st.expander("Configuração da API"):
-        api_url = st.text_input("Endereço da API:", value="http://127.0.0.1:8000", key="mobilize_api_url")
+        api_url = st.text_input("Endereço da API:", value="http://127.0.0.1:8000", key="mobilize_api_url").strip().rstrip("/")
 
     if not categorias_panorama:
         st.info("Não há categorias disponíveis para sumarização.")
     else:
         categoria_ia = st.selectbox("Selecione uma categoria para gerar a síntese:", categorias_panorama, key="mobilize_categoria_ia")
-        trechos_categoria = df_panorama[df_panorama["Categorias"].str.contains(categoria_ia, regex=False, na=False)]
+        trechos_categoria = df_panorama[categorias.apply(lambda lista: any(p.casefold() == categoria_ia.casefold() for p in lista))].copy()
+        trechos_categoria["Texto"] = trechos_categoria["Texto"].fillna("").astype(str).str.strip()
+        trechos_categoria = trechos_categoria[trechos_categoria["Texto"] != ""].drop_duplicates(subset=["Texto"])
         col1, col2 = st.columns(2)
         col1.metric("Categoria selecionada", categoria_ia)
         col2.metric("Trechos disponíveis", len(trechos_categoria))
         with st.expander("Ver textos que serão enviados ao modelo"):
             st.dataframe(trechos_categoria[["Categorias", "Texto"]], use_container_width=True, hide_index=True)
         if st.button("Gerar síntese com IA local", key="mobilize_gerar_sintese", use_container_width=True):
+            st.session_state.pop("mobilize_resumo_ia", None)
             try:
-                with st.spinner("O modelo local está analisando os textos..."):
+                with st.spinner("O modelo local está selecionando as evidências..."):
                     resposta = requests.post(f"{api_url}/ia/resumo-mobilize", json={"categoria": categoria_ia}, timeout=180)
                 if resposta.status_code == 200:
-                    st.session_state["mobilize_resumo_ia"] = resposta.json()
+                    st.session_state["mobilize_resumo_ia"] = {"url": api_url, "dados": resposta.json()}
                 elif resposta.status_code == 404:
                     st.error("A categoria selecionada não foi encontrada nos dados.")
                 elif resposta.status_code == 422:
@@ -153,23 +159,25 @@ with aba_ia:
                     st.error(f"A API retornou o erro {resposta.status_code}.")
             except requests.Timeout:
                 st.error("O modelo demorou mais do que o tempo limite para responder.")
-            except requests.RequestException:
-                st.warning("Não foi possível conectar com a FastAPI. Verifique se ela está sendo executada em http://127.0.0.1:8000.")
+            except (requests.RequestException, ValueError):
+                st.warning("Não foi possível obter uma resposta válida da FastAPI. Verifique a execução em http://127.0.0.1:8000.")
 
-        resultado_ia = st.session_state.get("mobilize_resumo_ia")
-        if resultado_ia:
-            # Identifique o recorte do resultado sem alterar a resposta da API.
-            st.caption(f"Resultado da última solicitação: {resultado_ia.get('categoria', 'Não informada')}")
+        registro = st.session_state.get("mobilize_resumo_ia", {})
+        resultado_ia = registro.get("dados", {}) if registro.get("url") == api_url else {}
+        if resultado_ia and resultado_ia.get("categoria", "").casefold() == categoria_ia.casefold():
             metodo_resumo = resultado_ia.get("metodo_resumo", "Método não informado")
-            if metodo_resumo == "Resumo de segurança baseado nas evidências":
-                st.warning("O resultado abaixo é uma saída alternativa, não uma síntese produzida pelo LLM.")
-            elif metodo_resumo == "LLM - resposta corrigida":
-                st.info("O modelo realizou uma segunda tentativa aceita pela verificação de expressões. Confira os textos originais.")
+            if metodo_resumo == METODO_FALLBACK:
+                st.warning("A seleção não foi válida. São exibidos os textos originais, sem síntese do modelo.")
+            elif metodo_resumo == METODO_CORRIGIDO:
+                st.info("Seleção aceita na segunda tentativa. O texto foi copiado da fonte.")
+            elif metodo_resumo == METODO_LLM:
+                st.info("Seleção aceita. O texto foi copiado da fonte; confira a relevância e o contexto.")
             else:
-                st.info("Resposta do modelo. A verificação automática não elimina possíveis extrapolações.")
-            st.subheader("Síntese gerada")
+                st.warning("Método não reconhecido. Confira se a FastAPI foi atualizada e reiniciada.")
+            titulo = "Evidências originais" if metodo_resumo == METODO_FALLBACK else "Síntese extrativa" if metodo_resumo in (METODO_LLM, METODO_CORRIGIDO) else "Resposta da API"
+            st.subheader(titulo)
             col1, col2, col3 = st.columns(3)
-            col1.metric("Trechos utilizados", resultado_ia["quantidade_trechos"])
+            col1.metric("Trechos recuperados", resultado_ia["quantidade_trechos"])
             col2.metric("Modelo", resultado_ia["modelo"])
             col3.metric("Execução", resultado_ia["dispositivo"].upper())
             st.caption(f"Método da síntese: {metodo_resumo}")

@@ -43,7 +43,7 @@ A primeira fonte contém avaliações numéricas e a segunda contém textos orga
 
 ## 5. Metodologia
 
-O projeto foi organizado de acordo com o Team Data Science Process (TDSP).
+O projeto foi organizado de acordo com o Team Data Science Process (TDSP), com correspondência às seis fases do [CRISP-DM](crisp_dm.md).
 
 | Fase | Atividades |
 |---|---|
@@ -83,26 +83,35 @@ acessibilidade_urbana_brasil/
 ├── api.py
 ├── comum.py
 ├── llm_local.py
+├── sumarizacao.py
+├── crisp_dm.md
+├── tests/
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
 ├── pages/
 │   ├── inicio.py
+│   ├── impacto.py
 │   ├── panorama.py
 │   ├── comparacoes.py
 │   ├── mobilize.py
 │   ├── dados.py
 │   └── api_llm.py
 ├── 01_business_understanding/
-│   └── project_charter.md
+│   ├── project_charter.md
+│   └── impacto_esg_ods.md
 ├── 02_data_acquisition_understanding/
 │   ├── data_summary_report.md
+│   ├── coleta_ibge_sidra.py
+│   ├── auditoria_sidra/
 │   ├── scraping_mobilize.py
 │   ├── scraping_mobilize_panorama.py
 │   └── ufs_streamlit_resumo.csv
 ├── 03_modeling/
 │   ├── baixar_modelo.py
 │   ├── testar_modelo_local.py
+│   ├── comparar_modelos.py
+│   ├── resultados_comparacao/
 │   ├── escolha_modelo.md
 │   ├── integracao_llm.md
 │   ├── prompt_engineering.md
@@ -111,13 +120,14 @@ acessibilidade_urbana_brasil/
 │   └── deployment_report.md
 ├── 05_customer_acceptance/
 │   ├── acceptance_report.md
+│   ├── testar_api_final.py
 │   └── evidencias/
 ├── data/
 └── models/
     └── qwen2.5-0.5b-instruct/
 ```
 
-O experimento comparativo também utilizou localmente o script `03_modeling/comparar_modelos.py`, que produziu arquivos na pasta `03_modeling/resultados_comparacao/`. Esses arquivos devem ser preservados no versionamento se disponíveis na cópia local.
+O script `03_modeling/comparar_modelos.py` e os três CSVs em `03_modeling/resultados_comparacao/` foram publicados no commit `ce3ca97`. O modelo maior não é necessário para executar a aplicação.
 
 A pasta `models/` é criada após o download do modelo e não é enviada ao GitHub.
 
@@ -131,7 +141,17 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-## 10. Coleta de dados por Web Scraping
+## 10. Coleta de dados
+
+### Reprodução da base IBGE/SIDRA
+
+```powershell
+python 02_data_acquisition_understanding/coleta_ibge_sidra.py
+```
+
+O coletor consulta a tabela 9584, seleciona a espécie de domicílio pelos totais da base versionada, gera prévia e relatório de diferenças em `02_data_acquisition_understanding/auditoria_sidra/`. Os percentuais de rampas e calçadas sem obstáculos usam o total com calçada; os demais usam a base de domicílios. A arborização soma as categorias com árvores. Se for necessário atualizar o CSV e a prévia for idêntica, executar com `--aplicar`. Em divergência ou falha, preserva-se a base original para revisão. A execução registrada no commit `ce3ca97` retornou 27 UFs, zero divergências e origem API. A resposta bruta, metadados, prévia e relatório de diferenças estão versionados.
+
+### Web Scraping
 
 O projeto contém os arquivos coletados durante o desenvolvimento. Para atualizar os dados do Mobilize, executar:
 
@@ -211,11 +231,9 @@ A API utiliza Pydantic para definição e validação da estrutura dos dados.
 
 ## 14. Engenharia de Prompt
 
-Na análise do IBGE, o modelo recebe os indicadores da UF selecionada e instruções para utilizar somente essas informações.
+No Mobilize, o Qwen 0.5B seleciona um ou dois IDs de unidades de evidência recuperadas da categoria. Python valida o formato, a faixa e a ausência de duplicidades e copia literalmente as unidades escolhidas. Se duas tentativas falharem, apresenta os textos originais com aviso de contingência. A seleção não garante relevância semântica ou completude. O resumo estadual permanece com geração livre e deve ser conferido com os dados.
 
-Na sumarização do Mobilize, a aplicação recupera os textos associados à categoria selecionada e organiza as evidências no prompt. A implementação atual verifica expressões específicas, realiza uma segunda tentativa quando necessário e utiliza uma saída alternativa se a verificação continuar falhando. A interface identifica o método e disponibiliza os textos originais.
-
-Essa verificação não garante fidelidade semântica. A comparação experimental mostrou que prompts menores e modelos maiores não eliminam extrapolações por si só. Como próxima melhoria, propõe-se a seleção de evidências e a sumarização extrativa orientada pelo Qwen 0.5B. A integração e a validação dessa melhoria ainda estão pendentes.
+A integração da versão 3.3.0 foi preparada. Os testes com o Qwen real, a interface e a instalação limpa devem ser registrados após a execução local. A reprodução do SIDRA já consta nos arquivos de auditoria publicados no commit ce3ca97: 27 UFs, zero divergências e origem API.
 
 ## 15. Resultados e testes
 
@@ -229,13 +247,17 @@ Windows; Python 3.14; PyTorch 2.15.0+cpu; Transformers 5.23.0; Intel Core i7-126
 
 Em teste anterior com até 80 novos tokens, foram observados 9,48 segundos na primeira geração e 8,44 segundos na segunda. Esses tempos são específicos do ambiente e das condições testadas.
 
-A IA é complementar e seus resultados devem ser conferidos com as fontes. Os testes das futuras melhorias não são considerados concluídos.
+A IA é complementar e seus resultados devem ser conferidos com as fontes. Os testes integrados da versão 3.3.0 ainda precisam ser registrados.
 
 ## 16. ESG e ODS 11
 
-A análise dos indicadores de acessibilidade, mobilidade e condições das calçadas pode contribuir para estudos de inclusão social e planejamento urbano. A proposta relaciona-se ao ODS 11 e principalmente à dimensão Social do ESG. A aplicação não substitui avaliações técnicas ou diagnósticos nos locais analisados.
+A página Impacto ESG e ODS apresenta uma triagem de territórios pelo indicador de rampas. Na base atual, Santa Catarina e Rio Grande do Sul têm 26,7% e Paraná 43,4%. O caso propõe investigar os territórios com menor cobertura, realizar vistorias municipais e priorizar intervenções após diagnóstico técnico. A proposta está vinculada à meta 11.7 e ao pilar Social; não demonstra impacto efetivamente alcançado. Consulte [caso prático](01_business_understanding/impacto_esg_ods.md).
 
 ## 17. Documentação do projeto
+
+- [Correspondência CRISP-DM e TDSP](crisp_dm.md)
+- [Impacto ESG e ODS 11](01_business_understanding/impacto_esg_ods.md)
+- [Roteiro de evidências](05_customer_acceptance/evidencias/README.md)
 
 - [Project Charter](01_business_understanding/project_charter.md)
 - [Data Summary Report](02_data_acquisition_understanding/data_summary_report.md)
@@ -250,7 +272,7 @@ A análise dos indicadores de acessibilidade, mobilidade e condições das calç
 
 A aplicação é um protótipo acadêmico. O modelo apresenta limitações de interpretação e geração textual. As fontes possuem diferentes metodologias, períodos e abrangências. A arquitetura completa foi executada localmente, sem implantação pública em servidor externo.
 
-A comparação experimental entre os modelos é limitada às configurações testadas. A melhoria da sumarização e a revisão final das demais funcionalidades permanecem pendentes de validação.
+A comparação experimental entre os modelos é limitada às configurações testadas. A reprodução da base está documentada; a execução integrada da nova sumarização e a revisão final permanecem pendentes.
 
 ## 19. Autor
 
