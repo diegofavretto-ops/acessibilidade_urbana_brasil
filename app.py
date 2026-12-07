@@ -1,3 +1,4 @@
+
 import streamlit as st
 
 from comum import inicializar_estado
@@ -9,9 +10,7 @@ st.set_page_config(
     layout="wide",
 )
 
-
 inicializar_estado()
-
 
 paginas = {
     "Projeto": [
@@ -22,6 +21,7 @@ paginas = {
             default=True,
         ),
     ],
+
     "Análises": [
         st.Page(
             "pages/panorama.py",
@@ -39,6 +39,15 @@ paginas = {
             icon="🚶",
         ),
     ],
+
+    "Impacto": [
+        st.Page(
+            "pages/impacto.py",
+            title="Impacto ESG e ODS",
+            icon="🎯",
+        ),
+    ],
+
     "Dados e integração": [
         st.Page(
             "pages/dados.py",
@@ -53,11 +62,10 @@ paginas = {
     ],
 }
 
-
 pagina = st.navigation(paginas)
 pagina.run()
 
-
 st.caption(
-    "Projeto relacionado ao ODS 11 - Cidades e Comunidades Sustentáveis."
+    "Projeto relacionado ao ODS 11 - "
+    "Cidades e Comunidades Sustentáveis."
 )
