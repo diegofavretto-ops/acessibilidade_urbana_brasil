@@ -25,6 +25,7 @@ O modelo utilizado está armazenado em `models/qwen2.5-0.5b-instruct`. A pasta `
 | `comum.py` | Carregamento compartilhado dos dados |
 | `api.py` | Rotas, seleção de dados, prompts e tratamento de respostas |
 | `llm_local.py` | Carregamento e execução do modelo |
+| `sumarizacao.py` | Seleção extrativa, validação de IDs e contingência |
 | `pages/api_llm.py` | Consulta à API e análise dos indicadores |
 | `pages/mobilize.py` | Análise dos dados do Mobilize e sumarização |
 | `03_modeling/baixar_modelo.py` | Download do modelo utilizado |
@@ -78,7 +79,9 @@ O campo `metodo_resumo` distingue primeira seleção válida, seleção corrigid
 
 ## 12. Validação da nova integração
 
-A integração da versão 3.3.0 foi preparada. Os testes com o Qwen real, a interface e a instalação limpa devem ser registrados após a execução local. A reprodução do SIDRA já consta nos arquivos de auditoria publicados no commit ce3ca97: 27 UFs, zero divergências e origem API.
+A API 3.3.0 foi validada em duas execuções reais em 06/12/2026, registradas no commit `1cc4e37`: 9/9 verificações técnicas em cada execução. Nas oito solicitações ao Mobilize, seis retornaram seleção extrativa corrigida e duas retornaram contingência com evidências originais. A aprovação técnica não implica aprovação semântica. A instalação em clone limpo e a verificação visual da interface final ainda não estão comprovadas.
+
+Os registros [22h29](../05_customer_acceptance/evidencias/teste_api_20261206_222916.json) e [22h31](../05_customer_acceptance/evidencias/teste_api_20261206_223147.json) mostram o modelo 0.5B em CPU e os retornos 200, 404 e 422 esperados. A verificação HTTP 503 foi executada anteriormente, não nessas duas execuções.
 
 ## 13. Validação com Pydantic
 
@@ -114,7 +117,7 @@ Ambos os processos devem permanecer em execução para as funcionalidades de IA.
 
 ## 16. Limitações e possibilidades de melhoria
 
-A seleção pode omitir contexto e escolher frases irrelevantes. O resumo estadual mantém geração livre. A avaliação da nova integração com o Qwen real está pendente.
+A seleção pode omitir contexto e escolher frases irrelevantes. O resumo estadual mantém geração livre. A integração HTTP com o Qwen real foi confirmada em duas execuções; a qualidade semântica continua limitada. O resumo estadual retornou texto incompleto e chamou Santa Catarina de cidade nos dois registros finais.
 
 ## 17. Conclusão
 

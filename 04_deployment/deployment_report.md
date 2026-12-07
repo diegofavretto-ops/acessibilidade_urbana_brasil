@@ -95,11 +95,22 @@ GitHub contém códigos, dados, relatórios, experimentos, testes e instruções
 
 ## 15. Limitações da implantação
 
-A arquitetura completa foi executada localmente na versão anterior. Não foi comprovada hospedagem pública da versão completa: seria necessário disponibilizar a API e recursos de inferência do Qwen, além do Streamlit. Publicar somente a interface não disponibiliza as funcionalidades de IA. A execução local é a prioridade para correção.
+A execução local da API 3.3.0 está registrada em dois relatórios com 9/9 verificações técnicas cada. A arquitetura completa já foi executada em versão anterior; a verificação visual da interface final ainda não foi registrada. Não foi comprovada hospedagem pública da versão completa: seria necessário disponibilizar a API e recursos de inferência do Qwen, além do Streamlit. Publicar somente a interface não disponibiliza as funcionalidades de IA. A execução local é a prioridade para correção.
 
 ### 15.1 Verificação final da instalação
 
-Em clone novo, instalar dependências, baixar o modelo, executar `python -m unittest discover -s tests -v`, iniciar FastAPI e Streamlit e executar `python 05_customer_acceptance/testar_api_final.py`. Conferir todas as páginas, relevância das seleções, valores do resumo estadual e tratamento de indisponibilidade. Registrar os resultados e capturas reais em `05_customer_acceptance/evidencias/` e no relatório de aceitação. A instalação limpa e os testes reais da nova versão ainda não foram comprovados.
+Os testes HTTP reais de 06/12/2026 estão em [22h29](../05_customer_acceptance/evidencias/teste_api_20261206_222916.json) e [22h31](../05_customer_acceptance/evidencias/teste_api_20261206_223147.json). Ambos passaram 9/9 verificações. Não foram realizados em clone limpo comprovado.
+
+Para simular a correção, encerrar os serviços anteriores e abrir um terminal PowerShell novo, sem o ambiente virtual do projeto original. Clonar em uma pasta inédita, conforme a seção 4. Criar um ambiente virtual novo, instalar os requisitos, verificar as dependências e executar os testes unitários. Utilizar o Python do novo ambiente em cada terminal. Baixar o Qwen pelo script da seção 6; não copiar `models/` ou `.venv/` da instalação original. O download requer internet. As coletas são opcionais, pois os CSVs estão versionados.
+
+```powershell
+python -m pip check
+python -m unittest discover -s tests -v
+python 03_modeling/baixar_modelo.py
+python 03_modeling/testar_modelo_local.py
+```
+
+Iniciar a API e confirmar `(Invoke-RestMethod http://127.0.0.1:8000/openapi.json).info.version` igual a `3.3.0`. Em outro terminal, iniciar o Streamlit. Em terceiro terminal, executar `python 05_customer_acceptance/testar_api_final.py`. Conferir as páginas, os indicadores, a síntese do Mobilize e o método informado. Registrar versões, commit e resultados reais. O teste de instalação limpa ainda não está comprovado. Capturas finais não foram apresentadas nesta revisão.
 
 ## 16. Conclusão
 

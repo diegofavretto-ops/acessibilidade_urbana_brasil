@@ -107,25 +107,50 @@ A aplicação reúne informações quantitativas e textuais sobre acessibilidade
 
 A verificação automática não garante fidelidade semântica. As evidências originais permanecem como principal referência.
 
-## 11. Evidências de funcionamento e testes pendentes
+## 11. Evidências finais e pendências
 
-Os resultados anteriores permanecem como histórico. A versão atual deve ser testada e registrada sem atribuir aprovação antecipada.
+Os registros de 06/12/2026 foram publicados no commit `1cc4e37`. O [teste de 22h25](evidencias/teste_api_20261206_222511.json) (5/9) permanece como histórico: as quatro respostas Mobilize utilizaram métodos da implementação anterior. Os dois novos registros correspondem ao fluxo extrativo.
 
-| Teste | Resultado a registrar |
+| Verificação | [22h29](evidencias/teste_api_20261206_222916.json) | [22h31](evidencias/teste_api_20261206_223147.json) |
+|---|---:|---:|
+| Status do modelo | 200 — OK | 200 — OK |
+| 27 UFs | 200 — OK | 200 — OK |
+| Rampas | 200 — OK | 200 — OK |
+| Iluminação | 200 — OK | 200 — OK |
+| Obstáculos | 200 — OK | 200 — OK |
+| Largura | 200 — OK | 200 — OK |
+| Resumo SC | 200 — OK | 200 — OK |
+| Categoria inexistente | 404 — OK | 404 — OK |
+| Entrada inválida | 422 — OK | 422 — OK |
+| Total | 9/9 | 9/9 |
+
+### Avaliação da sumarização
+
+| Categoria | Método nas duas execuções | Avaliação qualitativa | Tempo anterior (s) | 22h29 (s) | 22h31 (s) |
+|---|---|---|---:|---:|---:|
+| Rampas | Seleção extrativa corrigida | Relevante e literal, menciona rampas de acesso | 22,63 | 11,50 | 8,89 |
+| Iluminação | Contingência | Texto original, sem síntese pelo LLM | 15,26 | 8,14 | 3,69 |
+| Obstáculos | Seleção extrativa corrigida | Literal; combina lista de critérios e conservação, com relevância parcial | 9,43 | 11,87 | 6,85 |
+| Largura | Seleção extrativa corrigida | Literal; inclui critério de largura, mas pouca especificidade | 8,96 | 6,75 | 3,84 |
+| Média | — | — | 14,07 | 9,57 | 5,82 |
+
+Seis de oito solicitações (75%) produziram seleção válida após correção e duas (25%) acionaram a contingência. Nenhuma seleção foi aceita na primeira tentativa nesses registros. A literalidade foi verificada pelo script; a relevância foi avaliada qualitativamente pela leitura das respostas. A redução observada de 58,7% entre a execução anterior e a última é exploratória, sem controle das condições de carregamento ou inferência estatística; os tempos incluem o processamento HTTP e possíveis novas tentativas.
+
+Nas duas novas execuções, o resumo estadual repetiu o erro de chamar Santa Catarina de cidade e terminou truncado. Os quatro indicadores estruturados correspondem à base, mas o texto cita apenas três valores completos. O teste técnico verifica presença de texto, UF e modelo, não sua qualidade. O resumo estadual continua sendo uma funcionalidade complementar com necessidade de conferência.
+
+### Situação da aceitação
+
+| Item | Situação comprovada |
 |---|---|
-| Coleta SIDRA — 27 UFs e sete indicadores | Registrado na auditoria publicada: 27 UFs e zero diferenças |
-| Testes unitários | Registrar saída de `python -m unittest discover -s tests -v` |
-| Mobilize: Rampas, Iluminação, Obstáculos, Largura | Registrar método, relevância, literalidade e contexto |
-| Resumo estadual | Conferir valores, completude e eventuais extrapolações |
-| API: 404, 422, 503 | Registrar testes reais |
-| Caso ESG | Conferir comparação, empates e limitações |
-| Instalação limpa | Registrar ambiente e execução |
-| Layout final | Capturas reais em `evidencias/`, conforme README da pasta |
-
-A integração da versão 3.3.0 foi preparada. Os testes com o Qwen real, a interface e a instalação limpa devem ser registrados após a execução local. A reprodução do SIDRA já consta nos arquivos de auditoria publicados no commit ce3ca97: 27 UFs, zero divergências e origem API.
+| Coleta SIDRA | 27 UFs, sete indicadores, zero divergências; origem API no commit `ce3ca97` |
+| Testes HTTP 200, 404 e 422 | 18/18 verificações técnicas nas duas execuções finais |
+| Sumarização extrativa | Seis seleções válidas e duas contingências; relevância variável |
+| HTTP 503 | Confirmado em versão anterior, conforme seção 7; não repetido nos registros finais |
+| Testes unitários locais | Saída da execução final ainda não anexada |
+| Caso ESG | Implementação publicada; verificação visual final não registrada |
+| Instalação limpa | Ainda não comprovada; seguir o Deployment Report |
+| Capturas do layout final | Não apresentadas nesta revisão, apesar da solicitação do professor |
 
 ## 12. Conclusão
 
-Os testes confirmaram a integração técnica entre Streamlit, FastAPI, dados do IBGE, informações coletadas por Web Scraping e o modelo local. A comparação experimental forneceu evidências para manter o Qwen 0.5B, sem incorporar o modelo de 1.5B à aplicação.
-
-A solução apresenta características de protótipo acadêmico funcional, com limitações de qualidade nas sínteses. A revisão final da aplicação e a validação integrada da versão 3.3.0 devem complementar os testes de aceitação.
+A reprodução do SIDRA e os testes HTTP finais demonstram a viabilidade técnica dos componentes testados. A escolha do Qwen 0.5B e a seleção extrativa melhoraram o controle de literalidade sem exigir um modelo maior. A relevância e a completude ainda requerem conferência humana. A aplicação é um protótipo acadêmico de apoio à triagem territorial e não substitui diagnóstico técnico. A aceitação da instalação limpa e da interface final permanece condicionada à verificação efetiva, sem antecipar resultados.

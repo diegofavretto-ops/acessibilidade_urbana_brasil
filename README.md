@@ -24,7 +24,8 @@ A Inteligência Artificial é utilizada como ferramenta complementar de interpre
 - upload e download de dados;
 - consulta de informações por meio de API e registro de observações;
 - geração de resumos dos indicadores do IBGE com IA local;
-- sumarização automatizada de textos e consulta às evidências utilizadas.
+- sumarização automatizada de textos e consulta às evidências utilizadas;
+- caso prático de impacto ESG e ODS 11.7.
 
 ## 4. Fontes de dados
 
@@ -233,7 +234,7 @@ A API utiliza Pydantic para definição e validação da estrutura dos dados.
 
 No Mobilize, o Qwen 0.5B seleciona um ou dois IDs de unidades de evidência recuperadas da categoria. Python valida o formato, a faixa e a ausência de duplicidades e copia literalmente as unidades escolhidas. Se duas tentativas falharem, apresenta os textos originais com aviso de contingência. A seleção não garante relevância semântica ou completude. O resumo estadual permanece com geração livre e deve ser conferido com os dados.
 
-A integração da versão 3.3.0 foi preparada. Os testes com o Qwen real, a interface e a instalação limpa devem ser registrados após a execução local. A reprodução do SIDRA já consta nos arquivos de auditoria publicados no commit ce3ca97: 27 UFs, zero divergências e origem API.
+A API 3.3.0 foi validada em duas execuções reais em 06/12/2026, registradas no commit `1cc4e37`: 9/9 verificações técnicas em cada execução. Nas oito solicitações ao Mobilize, seis retornaram seleção extrativa corrigida e duas retornaram contingência com evidências originais. A aprovação técnica não implica aprovação semântica. A instalação em clone limpo e a verificação visual da interface final ainda não estão comprovadas.
 
 ## 15. Resultados e testes
 
@@ -247,7 +248,20 @@ Windows; Python 3.14; PyTorch 2.15.0+cpu; Transformers 5.23.0; Intel Core i7-126
 
 Em teste anterior com até 80 novos tokens, foram observados 9,48 segundos na primeira geração e 8,44 segundos na segunda. Esses tempos são específicos do ambiente e das condições testadas.
 
-A IA é complementar e seus resultados devem ser conferidos com as fontes. Os testes integrados da versão 3.3.0 ainda precisam ser registrados.
+A IA é complementar e seus resultados devem ser conferidos com as fontes. Os registros finais estão disponíveis em [22h29](05_customer_acceptance/evidencias/teste_api_20261206_222916.json) e [22h31](05_customer_acceptance/evidencias/teste_api_20261206_223147.json). Os dois testes totalizaram 18/18 verificações técnicas aprovadas, incluindo consultas às 27 UFs e retornos HTTP 404 e 422. O teste de 22h25 (5/9) foi preservado como histórico: as respostas do Mobilize ainda correspondiam à implementação anterior.
+
+| Indicador | Resultado observado |
+|---|---:|
+| UFs / indicadores | 27 / 7 |
+| Divergências da reprodução SIDRA | 0 |
+| Avaliações / trechos do Mobilize | 228 / 17 |
+| Seleções extrativas válidas | 6/8 (75%) |
+| Contingência com textos originais | 2/8 (25%) |
+| Tempo médio HTTP — implementação anterior / última execução | 14,07 s / 5,82 s |
+
+A redução observada de 58,7% é uma comparação exploratória de quatro requisições por execução, sem controle das condições de carregamento, e não um benchmark de desempenho geral. Rampas teve seleção relevante; Obstáculos e Largura tiveram seleção literal, porém pouco específica; Iluminação acionou contingência. O resumo estadual classificou SC incorretamente como cidade e terminou truncado, embora os três percentuais citados correspondessem à base. A avaliação detalhada está no [relatório de aceitação](05_customer_acceptance/acceptance_report.md).
+
+Para validar uma instalação nova, siga o [Deployment Report](04_deployment/deployment_report.md). Os CSVs versionados permitem executar o dashboard sem repetir as coletas. O download inicial do modelo e das dependências exige internet.
 
 ## 16. ESG e ODS 11
 
@@ -272,7 +286,7 @@ A página Impacto ESG e ODS apresenta uma triagem de territórios pelo indicador
 
 A aplicação é um protótipo acadêmico. O modelo apresenta limitações de interpretação e geração textual. As fontes possuem diferentes metodologias, períodos e abrangências. A arquitetura completa foi executada localmente, sem implantação pública em servidor externo.
 
-A comparação experimental entre os modelos é limitada às configurações testadas. A reprodução da base está documentada; a execução integrada da nova sumarização e a revisão final permanecem pendentes.
+A comparação experimental entre os modelos é limitada às configurações testadas. A reprodução da base e os testes HTTP da nova sumarização estão documentados. Ainda não há comprovação de instalação limpa, registro local dos testes unitários finais ou capturas do layout final. As capturas foram solicitadas no feedback, mas não fazem parte das novas evidências apresentadas.
 
 ## 19. Autor
 

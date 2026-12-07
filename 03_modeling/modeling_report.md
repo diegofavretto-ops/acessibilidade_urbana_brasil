@@ -39,7 +39,7 @@ O usuário seleciona uma Unidade da Federação. A aplicação recupera quatro i
 
 ### Sumarização dos textos do Mobilize
 
-O usuário seleciona uma categoria relacionada às condições das calçadas. A aplicação recupera os textos associados à categoria e solicita ao modelo a produção de uma síntese. Os textos originais permanecem disponíveis para conferência.
+O usuário seleciona uma categoria relacionada às condições das calçadas. A aplicação recupera os textos associados à categoria e solicita ao modelo a seleção de unidades de evidência numeradas. Os textos originais permanecem disponíveis para conferência.
 
 ## 6. Engenharia de Prompt
 
@@ -71,11 +71,15 @@ O modelo maior apresentou melhorias parciais em Rampas e Iluminação, mas conti
 
 Considerando a persistência de imprecisões e a diferença de desempenho, optou-se por manter o Qwen 0.5B na aplicação. A decisão é específica às condições avaliadas e não representa uma afirmação de superioridade geral.
 
+### 8.1 Resultados da integração extrativa
+
+Os [registros de 22h29](../05_customer_acceptance/evidencias/teste_api_20261206_222916.json) e [22h31](../05_customer_acceptance/evidencias/teste_api_20261206_223147.json) apresentam 9/9 verificações técnicas cada. Das oito solicitações do Mobilize, seis foram seleções corrigidas e duas contingências (Iluminação). Rampas apresentou seleção relevante; Obstáculos e Largura apresentaram conteúdo literal, mas parcialmente relevante. O tempo médio HTTP do último teste foi 5,82 s contra 14,07 s no teste da estratégia anterior (redução observada de 58,7%, sem controle experimental de carregamento). Esses tempos não devem ser confundidos com os tempos isolados de geração da comparação entre modelos.
+
 ## 9. Estratégia de contingência
 
 No Mobilize, o Qwen 0.5B seleciona um ou dois IDs de unidades de evidência recuperadas da categoria. Python valida o formato, a faixa e a ausência de duplicidades e copia literalmente as unidades escolhidas. Se duas tentativas falharem, apresenta os textos originais com aviso de contingência. A seleção não garante relevância semântica ou completude. O resumo estadual permanece com geração livre e deve ser conferido com os dados.
 
-A integração da versão 3.3.0 foi preparada. Os testes com o Qwen real, a interface e a instalação limpa devem ser registrados após a execução local. A reprodução do SIDRA já consta nos arquivos de auditoria publicados no commit ce3ca97: 27 UFs, zero divergências e origem API.
+A API 3.3.0 foi validada em duas execuções reais em 06/12/2026, registradas no commit `1cc4e37`: 9/9 verificações técnicas em cada execução. Nas oito solicitações ao Mobilize, seis retornaram seleção extrativa corrigida e duas retornaram contingência com evidências originais. A aprovação técnica não implica aprovação semântica. A instalação em clone limpo e a verificação visual da interface final ainda não estão comprovadas.
 
 ## 10. Integração com a aplicação
 
@@ -98,7 +102,7 @@ A aplicação pode auxiliar estudos e planejamento urbano, sem substituir avalia
 - Quantidade limitada de textos e diferenças metodológicas entre as fontes.
 - Execução em CPU e comparação experimental exploratória, sem repetição.
 - Validação de IDs sem garantia de relevância semântica.
-- Sumarização extrativa sujeita à validação integrada.
+- Sumarização extrativa validada tecnicamente nas oito solicitações registradas; relevância variável e contingência em duas delas.
 
 ## 13. Conclusão
 

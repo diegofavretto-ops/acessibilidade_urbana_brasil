@@ -102,7 +102,9 @@ A contingência apresenta o material original, não um resumo fixo.
 
 ## 11. Validação
 
-A integração da versão 3.3.0 foi preparada. Os testes com o Qwen real, a interface e a instalação limpa devem ser registrados após a execução local. A reprodução do SIDRA já consta nos arquivos de auditoria publicados no commit ce3ca97: 27 UFs, zero divergências e origem API.
+A API 3.3.0 foi validada em duas execuções reais em 06/12/2026, registradas no commit `1cc4e37`: 9/9 verificações técnicas em cada execução. Nas oito solicitações ao Mobilize, seis retornaram seleção extrativa corrigida e duas retornaram contingência com evidências originais. A aprovação técnica não implica aprovação semântica. A instalação em clone limpo e a verificação visual da interface final ainda não estão comprovadas.
+
+Nos dois testes finais, Rampas, Obstáculos e Largura retornaram seleção corrigida, enquanto Iluminação retornou contingência. O primeiro formato de resposta não foi aceito em nenhuma das oito solicitações. A validação de IDs evitou apresentar frases novas na síntese extrativa; o resumo estadual, que mantém geração livre, permaneceu truncado e chamou SC de cidade. O tempo médio HTTP caiu de 14,07 s no teste anterior para 5,82 s na última execução, comparação exploratória sem controle de carregamento. Consulte os [resultados de aceitação](../05_customer_acceptance/acceptance_report.md) e os registros [22h29](../05_customer_acceptance/evidencias/teste_api_20261206_222916.json) e [22h31](../05_customer_acceptance/evidencias/teste_api_20261206_223147.json).
 
 ## 12. Transparência e rastreabilidade
 
@@ -118,4 +120,4 @@ A Engenharia de Prompt apoia a interpretação de informações sobre condiçõe
 
 ## 15. Conclusão
 
-Os testes demonstraram que boas instruções e modelos maiores não garantem respostas corretas. A manutenção do Qwen 0.5B foi fundamentada na diferença de desempenho e na persistência de extrapolações nos dois modelos. A prioridade é melhorar a fidelidade e a rastreabilidade das respostas, preservando as evidências originais.
+Os testes demonstraram que boas instruções e modelos maiores não garantem respostas corretas. A manutenção do Qwen 0.5B foi fundamentada na diferença de desempenho e na persistência de extrapolações nos dois modelos. A estratégia final melhora o controle de literalidade e a rastreabilidade, preservando as evidências originais, mas não garante relevância ou completude.
